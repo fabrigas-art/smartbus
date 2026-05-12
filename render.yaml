@@ -1,0 +1,21 @@
+services:
+  # Backend API Service
+  - type: web
+    name: smartbus-api
+    env: node
+    plan: free
+    buildCommand: "npm install"
+    startCommand: "node index.js"
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 10000
+    autoDeploy: true
+    healthCheckPath: /api/test
+    
+  # Database (if you want to use Render's PostgreSQL instead of TiDB Cloud)
+  # - type: pserv
+  #   name: smartbus-db
+  #   plan: free
+  #   databaseName: smartbus_rwanda
