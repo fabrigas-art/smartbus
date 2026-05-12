@@ -4,7 +4,7 @@ services:
     name: smartbus-api
     env: node
     plan: free
-    buildCommand: "npm install"
+    buildCommand: "npm install --production"
     startCommand: "node index.js"
     envVars:
       - key: NODE_ENV
