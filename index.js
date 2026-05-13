@@ -1705,6 +1705,11 @@ app.use((err, req, res, next) => {
   res.status(500).json({ error: 'Something went wrong!' });
 });
 
+// Root route
+app.get('/', (req, res) => {
+  res.send('SmartBus API Running Successfully 🚍');
+});
+
 // Start server
 app.listen(PORT, () => {
   console.log(`🚀 SmartBus server running on http://localhost:${PORT}`);
